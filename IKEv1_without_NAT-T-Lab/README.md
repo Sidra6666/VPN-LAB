@@ -30,7 +30,7 @@ The topology consists of three routers:
 - **ISP:** Connects both sites and provides the transit network.
 - **Site-2:** Represents the second local network.
 
-![Network Topology](topology.jpeg)
+<img src="topology.jpeg" alt="Network Topology" width="600">
 
 ### IP Addressing Table
 
