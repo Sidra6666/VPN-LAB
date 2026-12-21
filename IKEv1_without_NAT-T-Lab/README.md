@@ -23,7 +23,9 @@ The VPN uses:
 - IPsec ESP – Encryption and protection of data traffic.
 
 ## 3. Network Topology and IP Addressing
-
+<p align="center">
+  <img src="./topology.jpeg" alt="IKEv1 VPN Topology" width="700">
+</p>
 The topology consists of three routers:
 
 - **Site-1:** Represents the first local network.
@@ -265,8 +267,6 @@ The Wireshark capture displayed:
 - **8 ESP packets** – Encrypted data traffic between the two sites.
 
 The capture demonstrates the IKEv1 negotiation process followed by encrypted communication through the IPsec tunnel.
-
-![Wireshark Packet Capture](images/wireshark-capture.png)
 
 ## 8. IKEv1 Main Mode – Message 1 and Message 2
 
