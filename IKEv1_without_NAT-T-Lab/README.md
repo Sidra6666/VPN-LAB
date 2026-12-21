@@ -23,14 +23,14 @@ The VPN uses:
 - IPsec ESP – Encryption and protection of data traffic.
 
 ## 3. Network Topology and IP Addressing
-<p align="center">
-  <img src="./topology.jpeg" alt="IKEv1 VPN Topology" width="700">
-</p>
+
 The topology consists of three routers:
 
 - **Site-1:** Represents the first local network.
 - **ISP:** Connects both sites and provides the transit network.
 - **Site-2:** Represents the second local network.
+
+![Network Topology](topology.jpeg)
 
 ### IP Addressing Table
 
@@ -257,9 +257,7 @@ ping 10.2.2.2 source 10.1.1.1
 This sends traffic from Site-1's loopback address to Site-2's loopback address. Since the traffic matches the configured IPsec ACL, it triggers VPN negotiation if the Security Associations are not already established.
 
 ## 7. Wireshark Packet Capture
-<p align="center">
-  <img src="./Wireshark-Capture.jpeg" alt="wireshark capture" width="600">
-</p>
+
 Before initiating the ping, Wireshark was opened on Site-2's WAN interface to capture the VPN negotiation and encrypted traffic.
 
 The Wireshark capture displayed:
@@ -269,6 +267,8 @@ The Wireshark capture displayed:
 - **8 ESP packets** – Encrypted data traffic between the two sites.
 
 The capture demonstrates the IKEv1 negotiation process followed by encrypted communication through the IPsec tunnel.
+
+![Wireshark Packet Capture](Wireshark-Capture.jpeg)
 
 ## 8. IKEv1 Main Mode – Message 1 and Message 2
 
@@ -296,7 +296,9 @@ The Vendor ID payload identifies vendor-specific capabilities. In this exchange,
 
 The initiator advertises NAT-T support so both peers can determine whether NAT traversal is supported.
 
-![Main Mode Message 1](images/main-mode-message-1.png)
+![Main Mode Messages 1 and 2 – Vendor ID and NAT-T](mm1n2_VIDandNAT-T.jpeg)
+
+![Main Mode Messages 1 and 2](mm_msg1n2.jpeg)
 
 ### Message 2 – Responder to Initiator
 
@@ -321,8 +323,6 @@ The responder also sends a Vendor ID payload advertising its vendor-specific cap
 **NAT Traversal:**
 
 The responder advertises NAT-T support as well. This indicates that both peers support NAT Traversal. Actual NAT detection and the decision to use UDP encapsulation are handled during subsequent negotiation.
-
-![Main Mode Message 2](images/main-mode-message-2.png)
 
 ## 9. IKEv1 Main Mode – Message 3 and Message 4
 
@@ -358,9 +358,9 @@ This allows the peers to detect NAT between them. If NAT is detected, they can n
 
 A mismatch indicates possible NAT translation; it does not identify the exact device that performed it.
 
-![Main Mode Message 3](images/main-mode-message-3.png)
+![Main Mode Messages 3 and 4 – NAT Detection Hashes](mm3n4_hash_Sid_Did.png)
 
-![Main Mode Message 4](images/main-mode-message-4.png)
+![Main Mode Messages 3 and 4](mm_msg3n4.jpeg)
 
 ## 10. IKEv1 Main Mode – Message 5 and Message 6
 
@@ -392,9 +392,7 @@ All three Quick Mode messages are protected by the already-established IKE Phase
 
 Quick Mode negotiates the IPsec Security Associations used to protect actual data traffic.
 
-![Main Mode Message 5](images/main-mode-message-5.png)
-
-![Main Mode Message 6](images/main-mode-message-6.png)
+![Main Mode Messages 5 and 6](mm_msg5n6.jpeg)
 
 ## 11. ESP Packets – Why 8 Messages?
 
@@ -408,4 +406,4 @@ In our Wireshark capture, we observed **8 ESP packets** because the ping generat
 
 The number of ESP packets is not fixed. It depends on the traffic generated during the ping and the packets captured by Wireshark.
 
-![ESP Packet Capture](images/esp-packets.png)
+The ESP packets demonstrate that the IPsec tunnel is protecting communication between the two sites.
