@@ -257,7 +257,9 @@ ping 10.2.2.2 source 10.1.1.1
 This sends traffic from Site-1's loopback address to Site-2's loopback address. Since the traffic matches the configured IPsec ACL, it triggers VPN negotiation if the Security Associations are not already established.
 
 ## 7. Wireshark Packet Capture
-
+<p align="center">
+  <img src="./Wireshark-Capture.jpeg" alt="wireshark capture" width="600">
+</p>
 Before initiating the ping, Wireshark was opened on Site-2's WAN interface to capture the VPN negotiation and encrypted traffic.
 
 The Wireshark capture displayed:
