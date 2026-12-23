@@ -32,8 +32,9 @@ The network consists of three routers:
 Site-1 and Site-2 establish a GRE tunnel protected by IPsec using IKEv2.
 
 ### Network Diagram
+### Network Diagram
 
-![IKEv2 GRE Route-Based Site-to-Site VPN Topology](topology.png)
+![IKEv2 GRE Route-Based Site-to-Site VPN](topology.png)
 
 ### IP Addressing Table
 
