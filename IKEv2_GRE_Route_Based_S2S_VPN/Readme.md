@@ -34,7 +34,7 @@ Site-1 and Site-2 establish a GRE tunnel protected by IPsec using IKEv2.
 ### Network Diagram
 ### Network Diagram
 
-![IKEv2 GRE Route-Based Site-to-Site VPN](topology.png)
+![IKEv2 GRE Route-Based Site-to-Site VPN](topology.jpeg)
 
 ### IP Addressing Table
 
